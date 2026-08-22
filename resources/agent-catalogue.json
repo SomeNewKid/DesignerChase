@@ -1,0 +1,67 @@
+{
+    "groups": [
+        {
+            "title": "Custom agents",
+            "description": "Agents built from the ground up, without any third-party agent framework.",
+            "agents": [
+                {
+                    "name": "Customer complaint agent",
+                    "slug": "customer-complaint-agent",
+                    "description": "Initial version of a bespoke agent."
+                },
+                {
+                    "name": "Website status checker",
+                    "slug": "website-status-checker",
+                    "description": "Introduction of a bespoke Otto agent framework."
+                },
+                {
+                    "name": "Birthday card helper",
+                    "slug": "birthday-card-helper",
+                    "description": "Improving the bespoke Otto agent framework."
+                }
+            ]
+        },
+        {
+            "title": "OpenAI Agents SDK",
+            "description": "Agents built using OpenAI's Agents SDK.",
+            "agents": [
+                {
+                    "name": "History tutor agent",
+                    "slug": "history-tutor-agent",
+                    "description": "First steps with the OpenAI Agents SDK."
+                },
+                {
+                    "name": "Webpage image repairer",
+                    "slug": "webpage-image-repairer",
+                    "description": "Using tools with the OpenAI Agents SDK."
+                },
+                {
+                    "name": "Bedtime story teller",
+                    "slug": "bedtime-story-teller",
+                    "description": "Using guardrails with the OpenAI Agents SDK."
+                }
+            ]
+        },
+        {
+            "title": "Google's Agent Development Kit",
+            "description": "Agents built using Google's Agent Development Kit.",
+            "agents": [
+                {
+                    "name": "New York guide",
+                    "slug": "new-york-guide",
+                    "description": "First steps with Google's Agent Development Kit."
+                },
+                {
+                    "name": "Greeting card writer",
+                    "slug": "greeting-card-writer",
+                    "description": "Creating an agent team with Google's ADK."
+                },
+                {
+                    "name": "Internal acronym explainer",
+                    "slug": "internal-acronym-explainer",
+                    "description": "Using guardrails with Google's ADK."
+                }
+            ]
+        }
+    ]
+}

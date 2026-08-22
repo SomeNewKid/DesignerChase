@@ -205,6 +205,8 @@ tempCodeRunnerFile.py
 
 # Ruff stuff:
 .ruff_cache/
+.designer_chase/
+.screenshots/
 
 # PyPI configuration file
 .pypirc
@@ -216,3 +218,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Artifacts
+.website/
+.screenshots/

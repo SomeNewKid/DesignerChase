@@ -1,0 +1,344 @@
+body {
+  margin: 0;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+
+h1 { font-size: 2.222rem; }
+h2 { font-size: 1.667rem; }
+h3 { font-size: 1.333rem; }
+h4 { font-size: 1.167rem; }
+h5 { font-size: 1.0rem; } 
+h6 { font-size: 0.889rem; }
+
+p, li {
+  text-wrap: pretty;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  text-wrap: balance;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: system-ui, sans-serif;
+  font-weight: bold;
+}
+
+main article, main .content {
+  font-family: Charter, 'Bitstream Charter', 'Sitka Text', Cambria, serif;
+}
+
+
+input, button, textarea, select {
+  font: inherit;
+}
+
+input, select, textarea, img, picture, video, canvas, svg, table, pre {
+  vertical-align: baseline;
+}
+
+label:has(+ textarea) {
+  vertical-align: top;
+}
+
+select {
+  padding: 0.25em;
+  line-height: 1.2;
+  vertical-align: baseline;
+}
+
+input, textarea, select, button {
+  border: 1px solid #ccc;
+  color: inherit;
+}
+
+input[type="range"] {
+  background-color: transparent;
+}        
+
+
+:where(code, pre) {
+  border: 1px solid #ccc;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+code {
+  padding: 0.1em 0.3em;
+  white-space: nowrap;
+}
+
+pre > code {
+  all: unset;
+}
+
+pre {
+  padding: 1em;
+  overflow-x: auto;
+  line-height: 1.4;
+} 
+
+/* Horizontal Rule */
+
+hr {
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  height: 0;
+  margin: 1rem 0;
+}
+
+
+hr {
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  height: 0;
+  margin: 1rem 0;
+}
+
+
+.horizontal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  padding: 0;
+  list-style: none;
+  align-items: center;
+}
+
+.horizontal-links li {
+  margin: 0;
+  line-height: 1;
+}
+
+.horizontal-links a {
+  white-space: nowrap;
+}            
+
+
+.visually-hidden {
+  position: absolute !important;
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  clip: rect(1px,1px,1px,1px);
+}
+
+.layout-container { max-width: 1024px; }
+
+[class^="layout-cols"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.layout-cols-1-1-1-1 > :nth-child(1) { flex: 1 1 calc((100% * 1 / 4) - (3 * 2rem * 1 / 4)); }
+.layout-cols-1-1-1-1 > :nth-child(2) { flex: 1 1 calc((100% * 1 / 4) - (3 * 2rem * 1 / 4)); }
+.layout-cols-1-1-1-1 > :nth-child(3) { flex: 1 1 calc((100% * 1 / 4) - (3 * 2rem * 1 / 4)); }
+.layout-cols-1-1-1-1 > :nth-child(4) { flex: 1 1 calc((100% * 1 / 4) - (3 * 2rem * 1 / 4)); }
+.layout-cols-1-1-1 > :nth-child(1) { flex: 1 1 calc((100% * 1 / 3) - (2 * 2rem * 1 / 3)); }
+.layout-cols-1-1-1 > :nth-child(2) { flex: 1 1 calc((100% * 1 / 3) - (2 * 2rem * 1 / 3)); }
+.layout-cols-1-1-1 > :nth-child(3) { flex: 1 1 calc((100% * 1 / 3) - (2 * 2rem * 1 / 3)); }
+.layout-cols-1-1 > :nth-child(1) { flex: 1 1 calc((100% * 1 / 2) - (1 * 2rem * 1 / 2)); }
+.layout-cols-1-1 > :nth-child(2) { flex: 1 1 calc((100% * 1 / 2) - (1 * 2rem * 1 / 2)); }
+.layout-cols-2-1 > :nth-child(1) { flex: 1 1 calc((100% * 2 / 3) - (1 * 2rem * 2 / 3)); }
+.layout-cols-2-1 > :nth-child(2) { flex: 1 1 calc((100% * 1 / 3) - (1 * 2rem * 1 / 3)); }
+.layout-cols-3-1 > :nth-child(1) { flex: 1 1 calc((100% * 3 / 4) - (1 * 2rem * 3 / 4)); }
+.layout-cols-3-1 > :nth-child(2) { flex: 1 1 calc((100% * 1 / 4) - (1 * 2rem * 1 / 4)); }
+.layout-cols-1-2 > :nth-child(1) { flex: 1 1 calc((100% * 1 / 3) - (1 * 2rem * 1 / 3)); }
+.layout-cols-1-2 > :nth-child(2) { flex: 1 1 calc((100% * 2 / 3) - (1 * 2rem * 2 / 3)); }
+.layout-cols-1-3 > :nth-child(1) { flex: 1 1 calc((100% * 1 / 4) - (1 * 2rem * 1 / 4)); }
+.layout-cols-1-3 > :nth-child(2) { flex: 1 1 calc((100% * 3 / 4) - (1 * 2rem * 3 / 4)); }
+.layout-cols-1 > :nth-child(1) { flex: 1 1 calc((100% * 1 / 1) - (0 * 2rem * 1 / 1)); }
+
+@media (max-width: 900px) {
+  .layout-cols-1-1-1-1 > :nth-child(1) { flex: 1 1 calc(50% - 1rem); }
+  .layout-cols-1-1-1-1 > :nth-child(2) { flex: 1 1 calc(50% - 1rem); }
+  .layout-cols-1-1-1-1 > :nth-child(3) { flex: 1 1 calc(50% - 1rem); }
+  .layout-cols-1-1-1-1 > :nth-child(4) { flex: 1 1 calc(50% - 1rem); }
+  .layout-cols-2-1 > :nth-child(1) { flex: 0 0 100%; }
+  .layout-cols-2-1 > :nth-child(2) { flex: 0 0 100%; }
+  .layout-cols-3-1 > :nth-child(1) { flex: 0 0 100%; }
+  .layout-cols-3-1 > :nth-child(2) { flex: 0 0 100%; }
+  .layout-cols-1-2 > :nth-child(1) { flex: 0 0 100%; }
+  .layout-cols-1-2 > :nth-child(2) { flex: 0 0 100%; }
+  .layout-cols-1-3 > :nth-child(1) { flex: 0 0 100%; }
+  .layout-cols-1-3 > :nth-child(2) { flex: 0 0 100%; }
+}
+
+@media (max-width: 600px) {
+  .layout-cols-1-1-1-1 > :nth-child(1) { flex: 0 0 100%; }
+  .layout-cols-1-1-1-1 > :nth-child(2) { flex: 0 0 100%; }
+  .layout-cols-1-1-1-1 > :nth-child(3) { flex: 0 0 100%; }
+  .layout-cols-1-1-1-1 > :nth-child(4) { flex: 0 0 100%; }
+  .layout-cols-1-1-1 > :nth-child(1) { flex: 0 0 100%; }
+  .layout-cols-1-1-1 > :nth-child(2) { flex: 0 0 100%; }
+  .layout-cols-1-1-1 > :nth-child(3) { flex: 0 0 100%; }
+  .layout-cols-1-1 > :nth-child(1) { flex: 0 0 100%; }
+  .layout-cols-1-1 > :nth-child(2) { flex: 0 0 100%; }
+  .layout-cols-2-1 > :nth-child(1) { flex: 0 0 100%; }
+  .layout-cols-2-1 > :nth-child(2) { flex: 0 0 100%; }
+  .layout-cols-3-1 > :nth-child(1) { flex: 0 0 100%; }
+  .layout-cols-3-1 > :nth-child(2) { flex: 0 0 100%; }
+  .layout-cols-1-2 > :nth-child(1) { flex: 0 0 100%; }
+  .layout-cols-1-2 > :nth-child(2) { flex: 0 0 100%; }
+  .layout-cols-1-3 > :nth-child(1) { flex: 0 0 100%; }
+  .layout-cols-1-3 > :nth-child(2) { flex: 0 0 100%; }
+}
+
+
+html, body {
+  height: 100%
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh
+}
+
+main {
+  flex: 1 0 auto
+}
+
+footer {
+  flex-shrink: 0;
+  position: relative;
+}
+
+
+.bump-mt-0 { margin-top: 0; }
+.bump-mt-1 { margin-top: 1rem; }
+.bump-mt-2 { margin-top: 2rem; }
+.bump-mt-3 { margin-top: 3rem; }
+
+.bump-mb-0 { margin-bottom: 0; }
+.bump-mb-1 { margin-bottom: 1rem; }
+.bump-mb-2 { margin-bottom: 2rem; }
+.bump-mb-3 { margin-bottom: 3rem; }
+
+
+a[href^="http://"]:after,
+a[href^="https://"]:after {
+  content: '';
+  display: inline-block;
+  vertical-align: -0.11111em;
+  margin-left: 0.25em;
+  width: 0.8333em;
+  height: 0.8333em;
+  background: currentColor;
+  mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="white" d="M10.5 1a.5.5 0 0 0 0 1h2.793L7.146 8.146a.5.5 0 1 0 .708.708L14 2.707V5.5a.5.5 0 0 0 1 0v-4a.5.5 0 0 0-.5-.5h-4z"/><path fill="white" d="M13 8a.5.5 0 0 1 .5.5v4A2.5 2.5 0 0 1 11 15H4A2.5 2.5 0 0 1 1.5 12.5V5A2.5 2.5 0 0 1 4 2.5h4a.5.5 0 0 1 0 1H4A1.5 1.5 0 0 0 2.5 5v7.5A1.5 1.5 0 0 0 4 14h7a1.5 1.5 0 0 0 1.5-1.5v-4a.5.5 0 0 1 .5-.5z"/></svg>');
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+}            
+
+/* LIGHT THEME */
+body {
+  color: #282e31;
+  background-color: #e2ede7;
+}
+html[data-theme="light"] body,
+html[data-theme="dark"] .light-theme {
+  color: #282e31;
+  background-color: #e2ede7;
+}
+html[data-theme="light"] a,
+html[data-theme="dark"] .light-theme a {
+  color: #426752;
+}
+:where(code, pre),
+html[data-theme="light"] :where(code, pre) {
+  background-color: #d7e1db;
+  border-color: #cbd5d0;
+}
+:where(input, select, textarea, button, datalist, option),
+html[data-theme="light"] :where(input, select, textarea, button, datalist, option) {
+  background-color: #d1dbd6;
+  border-color: #c0c9c4;
+}
+:where(input:disabled, select:disabled, textarea:disabled, button:disabled, datalist:disabled, option:disabled),
+html[data-theme="light"] :where(input:disabled, select:disabled, textarea:disabled, button:disabled, datalist:disabled, option:disabled) {
+  background-color: #dce7e1;
+  border-color: #d7e1db;
+  opacity: .5;
+  cursor: not-allowed;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) .light-theme {
+    color: #282e31;
+    background-color: #e2ede7;
+  }
+  html:not([data-theme]) .light-theme a {
+    color: #426752;
+  }
+}
+
+/* DARK THEME */
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) body {
+    color: #d6e6dd;
+    background-color: #282e31;
+  }
+  html:not([data-theme]) a {
+    color: #8baf9b;
+  }
+  html:not([data-theme]) :where(code, pre) {
+    background-color: #383e40;
+    border-color: #484d50;
+  }
+  html:not([data-theme]) :where(input, select, textarea, button, datalist, option) {
+    background-color: #484d50;
+    border-color: #686d6f;
+  }
+  html:not([data-theme]) :where(input:disabled, select:disabled, textarea:disabled, button:disabled, datalist:disabled, option:disabled) {
+    background-color: #2d3336;
+    border-color: #33383b;
+  opacity: .4;
+  cursor: not-allowed;
+  }
+}
+html[data-theme="dark"] body,
+html[data-theme="light"] .dark-theme {
+  color: #d6e6dd;
+  background-color: #282e31;
+}
+html[data-theme="dark"] a,
+html[data-theme="light"] .dark-theme a {
+  color: #8baf9b;
+}
+html[data-theme="dark"] a:visited,
+html[data-theme="light"] .dark-theme a:visited {
+}
+html[data-theme="dark"] :where(code, pre) {
+  background-color: #383e40;
+  border-color: #484d50;
+}
+html[data-theme="dark"] :where(input, select, textarea, button, datalist, option) {
+  background-color: #484d50;
+  border-color: #686d6f;
+}
+html[data-theme="dark"] :where(input:disabled, select:disabled, textarea:disabled, button:disabled, datalist:disabled, option:disabled) {
+  background-color: #2d3336;
+  border-color: #33383b;
+  opacity: .4;
+  cursor: not-allowed;
+}
+@media (prefers-color-scheme: light) {
+  html:not([data-theme]) .dark-theme {
+    color: #d6e6dd;
+    background-color: #282e31;
+  }
+  html:not([data-theme]) .dark-theme a {
+    color: #8baf9b;
+  }
+}

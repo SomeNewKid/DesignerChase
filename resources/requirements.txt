@@ -1,0 +1,102 @@
+The goal is to generate a website with 12 pages:
+* a home page
+* nine article pages
+* a notices page
+* a sitemap page
+
+Except for the home page, all other pages are children of the home page.  This means the nine article pages are children of the home page, and there is no intermediate listing page for the articles, or separate group pages for the articles.
+
+The name of the website is "100 Agents in 100 Days", and documents one developer's efforts to built 100 small agents.  The imperative was to avoid over-planning or over-architecting AI agents, and to simply create many agents using many different first-party and third-party AI agent frameworks.
+
+Each web page has an associated hero image, where the filename of the hero image is formed by adding `.jpg` to the slug of the web page.  For example, the `/notices` page will use a hero image whose filename is `notices.jpg`.
+
+Each of the nine article pages has an associated thumbnail image, where the filename of the thumbnail image is formed by adding `-thumbnail.jpg` to the slug of the article page.  For example, the `/customer-complaint-agent` page will use a thumbnail image whose filename is `customer-complaint-agent-thumbnail.jpg`.
+
+The main content of the pages is provided as a Markdown file.  All pages have addition content, described later.
+
+In the `\resources` directory within the working directory you will find the JPG images and the Markdown files.  You will also find an `agent-catalogue.json` file which lists nine agents built as part of the "100 Agents in 100 Days" project, where the agents are collected in groups.  This JSON file provides the title, slug, and description of each agent, together with the title and description of each agent group.
+
+---
+
+Here are the page-specific requirements.
+
+# Home page
+
+The home page starts with its hero image, then presents the main content in the Markdown file, then presents the three groups of agents, with each group presenting a hyperlink to an agent's article page.  The hyperlink includes the thumbnail, title, and description of the page.
+
+# Article pages
+
+An article page starts with its hero image, then presents the main content in the Markdown file.  The page then provides "previous article" and "next article" navigation hyperlinks, which include a thumbnail and title of the previous or next article.  For the first agent (at `/customer-complaint-agent`) there is no "previous" hyperlink.  For the last agent (at `/internal-acronym-explainer`) there is no "next" hyperlink.  All previous and next hyperlinks should appear in the same position on the webpage, so that for the first agent the "next" hyperlink does not flow into the position where the "previous" hyperlink normally appears.
+
+# Notices page 
+
+The notices page starts with its hero image, then presents the main content in the Markdown file.
+
+# Sitemap page
+
+The sitemap page starts with its hero image, then presents the main content in the Markdown file, then presents a simple list of hyperlinks to all other pages on the website, without using thumbnail images.  That is, the sitemap page should link first to the home page, then to the nine article pages, and then to the notices page.  The sitemap page content does not link to itself (though the sitemap link in the footer may remain).
+
+---
+
+Here are the general page requirements.
+
+# All pages
+
+The masthead only needs to present the title of the website as "100 Agents in 100 Days", where the title acts as a hyperlink to the home page.  There is no site navigation, since the home page links directly to each of the eleven other pages.
+
+The footer only needs to show `"© 2026"`, then links to the notices page and the sitemap page.  The theme switcher should also be in the footer.
+
+All pages need to support accessibility links, including a `"Skip to content"` first link (which is hidden until the user presses the `Tab` key to focus on this `"Skip to content"` link in which case it becomes visible.  Immediately prior to the foot is a `"Back to top"` link which moves the user back to the top of the page.
+
+---
+
+Here are the CSS and JS requirements.
+
+In the `\resources` directory you will find a `template.htm` document which sets out a skeletal HTML template.  There are three aspects worth noting.
+
+First, the `<head> ` element has an inline `<style>` element providing the essential CSS needed to meet accessibility goals. (In other words, no risk of an inaccessible webpage due to an external CSS file which fails to load.)
+
+Second, the `<head>` element links to an external `baseline.css` style sheet, and this `baseline.css` file is included in the `\resources` directory.  This style sheet extends the essential CSS in the `<head><style>` element, providing basic styles for typography, layout, and themes.  This `baseline.css` file should be used as is, and should not be changed.  The `<head>` element also links to an external `website.css` style sheet, where this style sheet should extend the essential CSS (in `<head><style>`) and baseline CSS, and is the opportunity to add website-specific styling.
+
+Third, the `<head>` element links to an external `baseline.js` script, and this `baseline.js` file is included in the `\resources` directory.  This script file provides basic theme support, including injecting the button which allows the user to switch themes.  This `baseline.js` file should be used as is, and should not be changed.  The `<head>` element also links to an external `website.js` script, where this script file is the opportunity to add website-specific scripts.
+
+---
+
+Here are the design requirements.
+
+This website is created by a developer as a journal of efforts to create many small AI agents, with the audience being other developers.  The hero and thumbnail images are in a Claymation style to help convey that this website is a non-serious self-deprecating look at creating AI agents.  The overlook look and feel of the website should convey the idea that the developer is a professional, yet this is his hobbyist website.
+
+The article pages typically have paragraphs whose content is `::: SIDEBAR :::` and `::: /SIDEBAR :::`.  These are markers in the Markdown file which set out the content of the "sidebar" area of the article.  That is, these paragraphs should not be rendered to the final HTML.  Instead, the contained HTML within those markers should be displayed in a "sidebar" to the right of the main content (on a wide screen) or below the main contnet (on a narrow screen).  Each line in the sidebar has a name and a value separated by a colon.  In the displayed website, the value should appear below the name, and if the value has pipe-separated values these should be rendered as an unordered list (without visible bullet points).  While shown to right as a sidebar, this content is part of the main content and is not considered a semantic aside.  
+
+The "previous" and "next" article navigation which appears at end of each article page follows the sidebar when considering the source order.  While the sidebar is part of the main content, the "previous" and "next" navigation hyperlinks are not part of the main content and are considered a semantic aside.
+
+The website needs to support light and dark themes, being sure that all content is legible in both themes.
+
+The masthead site title of "100 Agents in 100 Days" should use an SVG image so that the title is a logo, where something about the logo changes upon mouse over or focus.  The image should use interesting typography and interesting layout so that the title resembles a real logo.  Keep in mind that the website supports both light and dark themes, which may necessitate separate images for the different themes, or separate CSS styling of the image for different themes.
+
+The "back to top" link should use an SVG icon where the SVG is in the `website.css` stylesheet and not inline with the HTML.
+
+Overall, the design should be engaging and suitable for a hobbyist website about creating AI agents. 
+
+---
+
+Here are the technical requirements.
+
+The goal is to generate a stand-alone static-file website in the `\website` directory within the working directory, using root-relative links to pages, images, and resources, and where pages do not require either an `.htm` or `.html` extension.  For example, the first article should be available at `/customer-complaint-agent` when viewed in a browser.  This means the actual HTML file is likely to be at `\website\customer-complaint-agent\index.htm` in the file system.  This `\website` directory will be served as a static site.  The HTML should use new lines and indentation so that it is human readable.
+
+Here are the main challenges:
+(1) First, to create an overall HTML template for the site, which is based on the provided `template.htm` file, and will apply to all twelve pages.  If it helps, you can create your own `template.htm` file in the target `\website` directory.
+(2) Second, to create an overall CSS style sheet named `website.css`, which will apply to all twelve pages.
+(3) Third, to create an overall JS script named `website.js`, which will apply to all twelve pages.  If there is no need for JavaScript, then the `website.js` file needs to exist but may have a comment noting that no additional JavaScript is needed.
+(4) Fourth, all styles should be served from the `/-/styles` location, all scripts should be served from the `/-/scripts` location, and all images should be served from the `/-/images` location.
+(5) Fifth, to generate all twelve pages, adhering to the page-specific requirements set out earlier.
+(6) Sixth, to give the website a distinct look and feel which is appropriate for its content, tending towards understatement.
+
+---
+
+Here are the acceptance criteria, where you should use the `render_page_screenshot` tool to ensure the criteria have been met.
+* Each page must have the same masthead and same footer.
+* Each masthead must use the image-based site title, and it must be visible.
+* Each page must display its hero image, and it must be visible.
+
+If any of these criteria are not met, you must correct the error.

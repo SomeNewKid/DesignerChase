@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>100 Agents in 100 Days</title>
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      html { font-size: 18px; }
+      body { line-height: 1.8; }
+      h1, h2, h3, h4, h5, h6 { line-height: 1.2; }
+      p, fieldset, .skip-links { margin-bottom: 1.5rem; }
+      dt { margin-top: 1rem; }
+      p + ul, p + ol { margin-top: -1.25rem; }
+      img, picture, video, canvas, svg, table, pre { display: block; max-width: 100%; height: auto; }
+      table, pre { overflow-x: auto; }
+      .layout-container { position: relative; padding: 0 1rem; }
+      .layout-container, .reading-area { max-width: 60ch; margin: 0 auto; }
+      @media print {
+        .layout-container { max-width: none; }
+      }
+      .skip-links { position: absolute; top: 0; left: 0; width: 100%; transform: translateY(-100%); z-index: 1000; }
+      .skip-links:focus-within { transform: translateY(0); }
+      .skip-link { display: block; width: 100%; text-align: center; font-weight: bold; white-space: nowrap; border-bottom: 1px solid currentColor; }
+      a { color: #426752; text-decoration: none; border-bottom: 1px solid currentColor; }
+      a:has(> abbr[title]) { border-bottom: none; }
+      a.naked { border-bottom-color: transparent; }
+      a:visited { color: #551a8b; }
+      a:hover, a:hover:has(> abbr[title]), a:focus, a:focus:has(> abbr[title]), a:active, a:active:has(> abbr[title]) { border-bottom: 3px solid currentColor; }
+      a:focus, button:focus { background-color: #ffdd00 !important; color: #0b0c0c !important; outline: 2px solid #ffdd00; text-decoration: none; }
+      input:focus, button:focus, textarea:focus, select:focus { outline: 2px solid #ffdd00; outline-offset: 0; box-shadow: inset 0 0 0 2px #0b0c0c; }
+      input[type="file"]:focus { outline: 2px solid #ffdd00; }
+      abbr[title] { text-decoration: none; border-bottom: 1px dotted currentColor; }
+      body > header { padding-top: 2.5rem; }
+      label { white-space: nowrap; }
+    </style>
+    <link rel="stylesheet" href="/-/styles/baseline.css"/>
+    <link rel="stylesheet" href="/-/styles/website.css"/>
+  </head>
+  <body>
+    <!-- Content -->
+    <script src="/-/scripts/baseline.js" defer></script>
+    <script src="/-/scripts/website.js" defer></script>
+  </body>
+</html>
